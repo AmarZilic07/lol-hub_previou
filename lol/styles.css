@@ -1,0 +1,307 @@
+/* =====================
+   RESET & GLOBAL
+===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: #000;
+  color: #e6d8a8;
+  overflow: hidden;
+}
+
+.game {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* =====================
+   BACKGROUND
+===================== */
+.background {
+  position: absolute;
+  inset: 0;
+  background: url("lol_game1.jpg") center / cover no-repeat;
+  filter: brightness(0.9);
+}
+
+.floating-orb {
+  position: absolute;
+  top: 40%;
+  left: 45%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #7fdcff, #1a5cff);
+  box-shadow: 0 0 20px #6ccaff;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* =====================
+   TOP STATS
+===================== */
+.top-stats {
+  position: absolute;
+  top: 12px;
+  right: 20px;
+  text-align: right;
+  font-size: 14px;
+}
+
+.score-row span { margin-left: 6px; }
+.blue-score { color: #4aa3ff; }
+.red-score { color: #ff4a4a; }
+.divider { opacity: 0.5; }
+
+.fps-row {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+/* =====================
+   TEAM LIST
+===================== */
+.team-list {
+  position: absolute;
+  right: 20px;
+  top: 30%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-member {
+  display: flex;
+  gap: 6px;
+}
+
+.member-frame {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #c8aa6e;
+}
+
+.member-frame img {
+  width: 100%;
+  height: 100%;
+}
+
+.member-level {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  background: #000;
+  border: 1px solid #c8aa6e;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.member-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.member-hp {
+  width: 70px;
+  height: 6px;
+  background: linear-gradient(to right, #3cff3c, #1f8f1f);
+}
+
+.member-mana {
+  width: 70px;
+  height: 4px;
+  background: linear-gradient(to right, #3fa9f5, #1c4fa3);
+}
+
+/* =====================
+   BOTTOM HUD
+===================== */
+.bottom-hud {
+  position: absolute;
+  bottom: 20px;
+  left: 33%;
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+/* LEFT STATS */
+.stats-box {
+  background: rgba(0,0,0,0.75);
+  border: 2px solid #c8aa6e;
+  padding: 6px;
+  font-size: 12px;
+}
+
+.stat-line {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+/* CHAMP PORTRAIT */
+.champ-portrait {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border: 3px solid #c8aa6e;
+}
+
+.champ-portrait img {
+  width: 100%;
+  height: 100%;
+}
+
+.portrait-level {
+  position: absolute;
+  bottom: -8px;
+  right: -8px;
+  width: 22px;
+  height: 22px;
+  background: #000;
+  border: 2px solid #c8aa6e;
+  border-radius: 50%;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =====================
+   ABILITIES + RESOURCES
+===================== */
+.abilities-area {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.abilities {
+  display: flex;
+  gap: 6px;
+}
+
+.ability-slot {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border: 2px solid #c8aa6e;
+}
+
+.ability-slot img {
+  width: 100%;
+  height: 100%;
+}
+
+.ability-slot.ult {
+  border-color: gold;
+}
+
+/* =====================
+   HP / MANA + ITEMS 
+===================== */
+
+.resource-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+
+.hp-bar, .mana-bar {
+  position: relative;
+  width: 240px;
+  height: 14px;
+  background: #111;
+  border: 1px solid #000;
+}
+
+.hp-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, #3cff3c, #1f8f1f);
+}
+
+.mana-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, #3fa9f5, #1c4fa3);
+}
+
+.hp-bar span,
+.mana-bar span {
+  position: absolute;
+  inset: 0;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ITEMS NEXT TO HP */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 36px);
+  grid-template-rows: repeat(2, 36px);
+  gap: 4px;
+}
+
+.item-slot {
+  width: 36px;
+  height: 36px;
+  background: #111;
+  border: 2px solid #c8aa6e;
+}
+
+/* =====================
+   RIGHT PANEL
+===================== */
+.right-panel {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gold-box {
+  background: rgba(0,0,0,0.8);
+  border: 2px solid #c8aa6e;
+  padding: 4px;
+  font-size: 14px;
+}
+
+/* =====================
+   MINIMAP
+===================== */
+.minimap {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  width: 200px;
+  height: 200px;
+  border: 3px solid #c8aa6e;
+}
+
+.minimap img {
+  width: 100%;
+  height: 100%;
+}
